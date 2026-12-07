@@ -58,12 +58,12 @@ jobs:
         shell: pwsh
         run: |
           if ($env:GITHUB_REF_TYPE -eq "tag") { $ver = $env:GITHUB_REF_NAME } else { $ver = "dev-" + $env:GITHUB_SHA.Substring(0, 7) }
-          $zip = "BMSAnalyzer-$ver-windows-x64.zip"
+          $zip = "CANBus Reader V1.1-windows-x64.zip"
           Compress-Archive -Path "dist\BMSAnalyzer" -DestinationPath $zip
           "ZIP_NAME=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - uses: actions/upload-artifact@v4
         with:
-          name: BMSAnalyzer-windows-x64
+          name: CANBus Reader V1.1-windows-x64
           path: ${{ env.ZIP_NAME }}
           if-no-files-found: error
 
@@ -76,7 +76,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: BMSAnalyzer-windows-x64
+          name: CANBus Reader V1.1-windows-x64
           path: dist
       - uses: softprops/action-gh-release@v2
         with:
