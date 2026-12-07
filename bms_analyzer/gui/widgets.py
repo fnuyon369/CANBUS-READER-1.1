@@ -116,11 +116,7 @@ class CellBars(pg.PlotWidget):
         # Sumbu Y tetap: diset sekali, auto-range dimatikan
         self.getViewBox().disableAutoRange(axis=pg.ViewBox.YAxis)
         self.setYRange(self.Y_MIN, self.Y_MAX, padding=0)
-       ax = self.getAxis("left")
-f = QtGui.QFont(); f.setPixelSize(10)
-ax.setTickFont(f)                      # font kecil agar muat
-ax.setStyle(tickTextOffset=4)
-ax.setTicks([[(y, str(y)) for y in range(self.Y_MIN, self.Y_MAX + 1, self.Y_STEP)]])
+        self.getAxis("left").setTickSpacing(major=self.Y_STEP, minor=self.Y_STEP / 2)
 
         self.items: list[pg.BarGraphItem] = []
 
