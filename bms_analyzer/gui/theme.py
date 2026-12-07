@@ -5,7 +5,7 @@ RED_DEEP = "#6F0A1B"
 INK = "#16121A"
 MUTED = "#596170"
 GRAPHITE = "#0000FF" # Ganti warna biru
-ORANGE = "#39FF14" # Ganti warna hijau 
+ORANGE = "#25D904" # Ganti warna hijau 
 BORDER = "#EAD3D8"
 SLOT_COLORS = [RED, GRAPHITE, ORANGE]  # warna tiap slot data di grafik
 
