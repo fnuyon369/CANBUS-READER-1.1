@@ -100,8 +100,8 @@ class CellBars(pg.PlotWidget):
     Ubah tiga konstanta di bawah untuk mengganti rentang.
     """
 
-    Y_MIN = 2000   # mV, batas bawah tetap (juga dasar bar)
-    Y_MAX = 3800   # mV, batas atas tetap
+    Y_MIN = 2200   # mV, batas bawah tetap (juga dasar bar)
+    Y_MAX = 3650   # mV, batas atas tetap
     Y_STEP = 100   # jarak label tick utama (mV)
 
     def __init__(self, n_cells: int = 23):
