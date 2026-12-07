@@ -102,7 +102,7 @@ class CellBars(pg.PlotWidget):
 
     Y_MIN = 2400   # mV, batas bawah tetap (juga dasar bar)
     Y_MAX = 3650   # mV, batas atas tetap
-    Y_STEP = 100   # jarak label tick utama (mV)
+    Y_STEP = 200   # jarak label tick utama (mV)
 
     def __init__(self, n_cells: int = 23):
         super().__init__(background="w")
