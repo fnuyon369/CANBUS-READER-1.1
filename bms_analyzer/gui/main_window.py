@@ -40,7 +40,7 @@ def hms(t: float) -> str:
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self, dbc_path: str | Path | None = None):
         super().__init__()
-        self.setWindowTitle("CANBus READER Developed by Triono")
+        self.setWindowTitle("CANBus READER Developed by Triono @2027")
         self.resize(1360, 860)
         self.setAcceptDrops(True)
         icon = resource_path("assets/icon.ico")
@@ -85,7 +85,7 @@ class MainWindow(QtWidgets.QMainWindow):
         bar.setFixedHeight(56)
         lay = QtWidgets.QHBoxLayout(bar)
         lay.setContentsMargins(20, 0, 20, 0)
-        title = QtWidgets.QLabel("CANBus READER Developed by Triono")
+        title = QtWidgets.QLabel("CANBus READER V1.1")
         title.setObjectName("title")
         self.btn_open = QtWidgets.QPushButton("Buka CSV…")
         self.btn_dbc = QtWidgets.QPushButton("Muat DBC…")
