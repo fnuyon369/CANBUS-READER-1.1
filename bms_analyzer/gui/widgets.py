@@ -1,4 +1,4 @@
-"""Widget kecil: kartu KPI, checklist data (maks 3), diagram batang 23 sel."""
+"""Widget kecil: kartu KPI, checklist data (maks 3), diagram batang 23 sel.""" # Ganti warna Cells
 from __future__ import annotations
 
 import numpy as np
@@ -94,7 +94,15 @@ class SeriesChecklist(QtWidgets.QWidget):
 
 
 class CellBars(pg.PlotWidget):
-    """Tegangan per sel (mV) pada posisi kursor; sel terendah dan tertinggi disorot."""
+    """Tegangan per sel (mV) pada posisi kursor; sel terendah dan tertinggi disorot.
+
+    Sumbu Y bernilai TETAP (Y_MIN..Y_MAX), tidak berubah mengikuti data.
+    Ubah tiga konstanta di bawah untuk mengganti rentang.
+    """
+
+    Y_MIN = 2000   # mV, batas bawah tetap (juga dasar bar)
+    Y_MAX = 3800   # mV, batas atas tetap
+    Y_STEP = 100   # jarak label tick utama (mV)
 
     def __init__(self, n_cells: int = 23):
         super().__init__(background="w")
@@ -104,6 +112,12 @@ class CellBars(pg.PlotWidget):
         self.getPlotItem().showGrid(y=True, alpha=0.2)
         self.getAxis("bottom").setTicks([[(i + 1, str(i + 1)) for i in range(n_cells)]])
         self.setXRange(0.2, n_cells + 0.8, padding=0)
+
+        # Sumbu Y tetap: diset sekali, auto-range dimatikan
+        self.getViewBox().disableAutoRange(axis=pg.ViewBox.YAxis)
+        self.setYRange(self.Y_MIN, self.Y_MAX, padding=0)
+        self.getAxis("left").setTickSpacing(major=self.Y_STEP, minor=self.Y_STEP / 2)
+
         self.items: list[pg.BarGraphItem] = []
 
     def set_values(self, v: np.ndarray) -> None:
@@ -112,15 +126,14 @@ class CellBars(pg.PlotWidget):
         self.items = []
         if v.size == 0 or not np.isfinite(v).any():
             return
-        lo, hi = float(np.nanmin(v)), float(np.nanmax(v))
-        base = np.floor((lo - 20) / 10) * 10
-        self.setYRange(base, hi + 10, padding=0)
+        base = self.Y_MIN
+        vc = np.clip(v, self.Y_MIN, self.Y_MAX)  # cegah bar keluar area chart
         x = np.arange(1, len(v) + 1)
         imin, imax = int(np.nanargmin(v)), int(np.nanargmax(v))
         normal = np.ones(len(v), bool)
         normal[[imin, imax]] = False
-        for mask, color in ((normal, "#F43F5E"), (np.arange(len(v)) == imin, GRAPHITE), (np.arange(len(v)) == imax, "#7F0A1C")):
+        for mask, color in ((normal, "#2CFF05"), (np.arange(len(v)) == imin, "#168002"), (np.arange(len(v)) == imax, "#25D904")):
             if mask.any():
-                it = pg.BarGraphItem(x=x[mask], height=v[mask] - base, y0=base, width=0.7, brush=color, pen=None)
+                it = pg.BarGraphItem(x=x[mask], height=vc[mask] - base, y0=base, width=0.7, brush=color, pen=None)
                 self.addItem(it)
                 self.items.append(it)
