@@ -26,9 +26,9 @@ def key_events(rec: Recording) -> list[str]:
             i = w[col].idxmax() if largest else w[col].idxmin()
             out.append(f"{label} {fmt_num(w[col][i], dec)} {unit} · {hms(w['time'][i])}")
 
-    peak("cell_delta_mv", "Diff Voltage puncak", "mV", 0)
-    peak("temp_max_c", "Temperature puncak", "°C", 0)
-    peak("soc", "SOC terendah", "%", 1, largest=False)
+    peak("cell_delta_mv", "Diff Voltage Peak", "mV", 0)
+    peak("temp_max_c", "Temperature Max", "°C", 0)
+    peak("soc", "Lowest SOC", "%", 1, largest=False)
     peak("totalCurrent", "Current terendah", "A", 1, largest=False)
     peak("totalCurrent", "Current tertinggi", "A", 1)
     for g in rec.gaps.itertuples(index=False):
